@@ -1,392 +1,63 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr" data-tema="defter">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fizik I Final Çalışma Sitesi</title>
-<style>
-:root{--bg:#f6f7f4;--card:#fff;--ink:#1e2d28;--mut:#56665f;--line:#d9e0db;--blue:#1462d4;--or:#c24e08;--bs:#e9f1fd;--os:#fdf0e6;--ok:#14804a;--no:#c0342b;--top:#1c2f29;--mf:"Cambria Math","STIX Two Text",Cambria,Georgia,serif}
-[data-theme=dark]{--bg:#121a18;--card:#1a2422;--ink:#e6ede9;--mut:#9db0a8;--line:#2e3d38;--blue:#6ba8ff;--or:#ff9a52;--bs:#1b2c42;--os:#35261a;--ok:#5fd397;--no:#ff8a80;--top:#22352f}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3,p{margin:0}
-button,select{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.box{max-width:1000px;width:calc(100% - 28px);margin:14px auto;background:var(--top);color:#fff;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
-.box h1{font-size:1.3rem;line-height:1.3}
-.box .inf{flex:1 1 260px;font-size:.95rem}
-.cd span{font-size:.85rem;opacity:.85}
-.cd div{font-size:1.05rem;white-space:nowrap}
-.cd b{font-size:2.5rem;line-height:1.1;color:#ffb070;font-variant-numeric:tabular-nums}
-.act{display:flex;gap:8px}
-.act button{background:transparent;border:1px solid #ffffff66;color:#fff;border-radius:8px;padding:8px 14px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav div{max-width:1000px;margin:auto;padding:8px 14px;display:flex;gap:6px}
-nav button{flex:1;background:none;border:0;border-radius:9px;padding:10px 6px;font-weight:600;font-size:.95rem;line-height:1.25;color:var(--mut)}
-nav button[aria-selected=true]{background:var(--blue);color:var(--card)}
-main{max-width:1000px;margin:auto;padding:18px 14px 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
-.card h2{font-size:1.3rem;margin-bottom:12px;line-height:1.3}
-.card h3{font-size:1.08rem;margin-bottom:6px}
-.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px 26px}
-.row{border-top:1px solid var(--line);padding-top:10px;min-width:0}
-.row small{color:var(--mut);font-size:.87rem;display:block}
-.f{font-family:var(--mf);font-size:1.14rem;white-space:nowrap;overflow-x:auto;padding:.4em 0 .2em}
-.m{font-family:var(--mf);font-size:1.06em}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 .15em;font-size:.9em}
-.fr>span{padding:0 .3em}.fr>span:first-child{border-bottom:1.5px solid}
-.rt{white-space:nowrap}.rt>span{border-top:1.5px solid;padding:0 .15em}
-.vc{position:relative;display:inline-block}
-.vc::before{content:"→";position:absolute;left:-.2em;right:-.2em;top:-.5em;font:.68em/1 system-ui;text-align:center}
-sub,sup{line-height:0;font-size:.72em}
-.trap,.info{border-radius:10px;padding:12px 16px;margin-top:16px;font-size:.95rem}
-.trap{background:var(--os);border:1px solid var(--or)}
-.info{background:var(--bs);border:1px solid var(--blue)}
-.trap b.t{color:var(--or)}.info b.t{color:var(--blue)}
-ul,ol{margin:6px 0 0;padding-left:1.3em}li{margin:.3em 0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.two>*{margin-top:0}
-.sim{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px;background:var(--bg)}
-canvas{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;margin:10px 0}
-.ct{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:8px;align-items:end}
-.rg{flex:1 1 170px;font-size:.92rem;display:block}
-.rg input,.rg select{width:100%;display:block;accent-color:var(--blue);margin-top:4px;min-height:28px}
-.rg select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px}
-.bt{background:var(--blue);color:var(--card);border:0;border-radius:9px;padding:10px 20px;font-weight:600}
-.st{display:flex;flex-wrap:wrap;gap:8px 26px;font-variant-numeric:tabular-nums}
-.st small{display:block;color:var(--mut)}
-.msg{font-weight:600;color:var(--or);margin-top:8px;min-height:1.6em}
-.bar{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:12px 0;background:var(--line)}
-.bar i{display:block}
-table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
-td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
-.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.fl button{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 15px;font-size:.92rem}
-.fl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tag{color:var(--blue);font-size:.87rem;font-weight:600}
-.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:12px 0 4px}
-.op button{background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px;text-align:left}
-.op .ok{border-color:var(--ok);color:var(--ok)}.op .no{border-color:var(--no);color:var(--no)}
-.fb{font-weight:600;min-height:1.6em}
-details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--blue);padding:6px 0}
-details.card>summary{font-size:1.15rem}
-.dg{display:block;width:100%;max-width:430px;margin:10px 0}
-.dg path,.dg circle,.dg rect{fill:none;stroke:var(--ink);stroke-width:2}
-.dg .b{fill:var(--bs);stroke:var(--blue)}.dg .d{stroke-dasharray:5 4;stroke:var(--mut)}
-.dg .o{stroke:var(--or);stroke-width:3;marker-end:url(#ao)}.dg .u{stroke:var(--blue);stroke-width:3;marker-end:url(#au)}
-.dg text{fill:var(--ink);font:600 13px system-ui,sans-serif}
-@media print{
- @page{margin:14mm}
- body{background:#fff;font-size:11pt}
- nav,.act,.cd,.ct,.fl,.fb,.msg,summary{display:none!important}
- .page[hidden],.q[hidden]{display:block!important}
- .page{break-before:page}.page:first-child{break-before:auto}
- .card,.sim{border-color:#bbb}.row,.q,.sim,.trap,.info,.dg{break-inside:avoid}
- .f{overflow:visible}
- .box,.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fizik I Final Çalışma Sitesi</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--or)"/></marker>
-<marker id="au" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
-</defs></svg>
 
-<header class="box">
- <div class="inf">
-  <h1>TKN103 Fizik I (75)</h1>
-  <p>Arş.Gör.Dr. Asuman CENGİZ</p>
-  <p>31.12.2026 Perşembe, 10:20-11:40</p>
-  <p>Derslik: 1050-1055 &nbsp; Göz: 2-3</p>
- </div>
- <div class="cd" role="timer"><span id="cdl">Sınava kalan süre</span><div id="cdv"></div></div>
- <div class="act"><button id="th">Tema</button><button id="pr">PDF / Yazdır</button></div>
-</header>
+  <header class="sinav">
+    <div>
+      <p id="kl">Sınava kalan süre</p>
+      <p class="sayac" id="kv" role="timer"></p>
+      <dl>
+        <dt>Ders</dt><dd>TKN103 Fizik I (75)</dd>
+        <dt>Hoca</dt><dd>Arş.Gör.Dr. Asuman CENGİZ</dd>
+        <dt>Tarih</dt><dd>31.12.2026 Perşembe, 10:20-11:40</dd>
+        <dt>Derslik</dt><dd>1050-1055</dd>
+        <dt>Göz</dt><dd>2-3</dd>
+      </dl>
+    </div>
+    <div class="sag">
+      <div class="tema" role="group" aria-label="Renk teması">
+        <button data-tema-sec="defter">Açık tema</button>
+        <button data-tema-sec="tahta">Koyu tema</button>
+      </div>
+      <svg viewBox="0 -44 600 254" role="img" aria-label="Gece yarısından sınav saatine uzanan atış yolu">
+        <path class="yer" d="M20 170H580"/>
+        <g id="tik"></g>
+        <path class="yol" d="M40 170Q300 -130 560 170"/>
+        <g id="top"><circle r="15"/><text y="-26">şu an</text></g>
+        <text x="40" y="202">00:00</text>
+        <text x="560" y="202">10:20</text>
+      </svg>
+    </div>
+  </header>
 
-<nav><div role="tablist">
- <button role="tab" data-p="p1">Formüller</button>
- <button role="tab" data-p="p2">Konu Anlatımı &amp; Simülasyonlar</button>
- <button role="tab" data-p="p3">Sınav Soruları &amp; Çözümleri</button>
-</div></nav>
+  <nav id="menu">
+    <div class="skm" role="tablist">
+      <button role="tab" data-p="p1">Formüller</button>
+      <button role="tab" data-p="p2">Konu Anlatımı <span class="uz">&amp; Simülasyonlar</span></button>
+      <button role="tab" data-p="p3">Sınav Soruları <span class="uz">&amp; Çözümleri</span></button>
+    </div>
+    <div class="kns">
+      <button data-k="-1">Hepsi</button>
+      <button data-k="0">İki boyutta hareket</button>
+      <button data-k="1">Newton</button>
+      <button data-k="2">İş ve enerji</button>
+      <button data-k="3">Momentum</button>
+      <button data-k="4">Dönme</button>
+    </div>
+  </nav>
 
-<main>
- <section class="page" id="p1"></section>
- <section class="page" id="p2" hidden></section>
- <section class="page" id="p3" hidden></section>
-</main>
+  <main>
+    <section class="sayfa" id="p1"></section>
+    <section class="sayfa" id="p2" hidden></section>
+    <section class="sayfa" id="p3" hidden></section>
+  </main>
 
-<script>
-const $=id=>document.getElementById(id),val=id=>+$(id).value,root=document.documentElement;
-const TN=[`İki Boyutta Hareket`,`Newton'un Hareket Kanunları`,`İş, Güç ve Enerjinin Korunumu`,`Momentum`,`Dönme Hareketi`];
-
-/* ---- Matematik yazımı: @f{pay}{payda}  @r{kök}  @v{vektör}  _alt  ^üst  "düz metin" ---- */
-const LET=/[\p{L}\p{M}]+/uy,FN=/sin|cos|tan/y;
-function M(s){
- let i=0,o='';
- const arg=()=>{
-  if(s[i]!=='{')return M(s[i++]||'');
-  let d=1,j=++i;
-  while(d&&j<s.length){if(s[j]==='{')d++;if(s[j]==='}')d--;j++}
-  const r=s.slice(i,j-1);i=j;return M(r)};
- while(i<s.length){
-  const c=s[i];let m;
-  if(c==='@'){const k=s[i+1];i+=2;const a=arg();
-   if(k==='f'){const b=arg();o+=`<span class="fr"><span>${a}</span><span>${b}</span></span>`}
-   else if(k==='r')o+=`<span class="rt">√<span>${a}</span></span>`;
-   else o+=`<span class="vc">${a}</span>`}
-  else if(c==='_'||c==='^'){i++;const t=c==='_'?'sub':'sup';o+=`<${t}>${arg()}</${t}>`}
-  else if(c==='"'){let j=s.indexOf('"',i+1);if(j<0)j=s.length;o+=`<span>${s.slice(i+1,j)}</span>`;i=j+1}
-  else if(FN.lastIndex=i,m=FN.exec(s)){o+=m[0];i+=m[0].length}
-  else if(LET.lastIndex=i,m=LET.exec(s)){const w=m[0];o+=w.length<3||w==='mgh'?`<i>${w}</i>`:w;i+=w.length}
-  else{o+=c==='-'?'−':c;i++}
- }
- return o}
-const T=s=>s.replace(/\$([^$]+)\$/g,(_,m)=>`<span class="m">${M(m)}</span>`);
-const li=a=>a.map(x=>`<li>${T(x)}</li>`).join('');
-
-/* ---- SAYFA 1: FORMÜLLER ---- */
-const F=[
-[[
-[`Hız bileşenleri`,`v_{0x}=v_0·cosθ;v_{0y}=v_0·sinθ`,`$v_0$: ilk hız, $θ$: yatayla yapılan açı. $v_{0x}$ hareket boyunca sabittir.`],
-[`Yatay hareket`,`x-x_0=(v_0·cosθ)·t`,`$x-x_0$: yatay yol, $t$: süre. Yatayda ivme yoktur.`],
-[`Düşey hareket`,`v_y=v_0·sinθ-g·t;y-y_0=(v_0·sinθ)·t-½g·t^2;v_y^2-(v_0·sinθ)^2=-2g(y-y_0)`,`$v_y$: düşey hız, $y-y_0$: düşey yer değiştirme. Yukarı yön pozitiftir.`],
-[`Maksimum yükseklik`,`H_{max}=@f{v_0^2·sin^2θ}{2g}`,`Tepe noktasında $v_y=0$ olur.`],
-[`Menzil (aynı seviye)`,`R=@f{v_0^2·sin2θ}{g}`,`Atış ve düşüş aynı yükseklikteyse geçerlidir.`],
-[`Yörünge denklemi`,`y=(tanθ)·x-@f{g·x^2}{2·(v_0·cosθ)^2}`,`Zaman verilmediğinde $x$ ile $y$ arasındaki ilişki.`],
-[`Dairesel hareket`,`T·f=1;v=2πr·f=ω·r;s=r·θ`,`$T$: periyot, $f$: frekans, $ω$: açısal hız, $s$: yay uzunluğu ($θ$ radyan).`],
-[`Merkezcil (radyal) ivme`,`a_r=@f{v^2}{r}=ω^2·r=v·ω`,`Merkeze yöneliktir, hızın yönünü değiştirir.`],
-[`Teğetsel ivme`,`a_t=@f{dv}{dt}=α·r`,`$α$: açısal ivme. Süratin değişimini verir. Düşey sarkaçta $a_t=g·sinθ$.`],
-[`Toplam ivme`,`a=@r{a_r^2+a_t^2};tanφ=@f{a_t}{a_r}`,`$φ$: toplam ivmenin yarıçapla yaptığı açı.`]],
-`45° yalnızca $R$ menzilini maksimize eder. En büyük yükseklik ve uçuş süresi için açı 90°'ye yaklaşmalıdır. Tepe noktasında hız sıfır değildir: $v_x$ devam eder.`],
-[[
-[`1. Kanun (eylemsizlik)`,`@v{F}_{net}=0`,`Cisim durur veya sabit hızla hareket eder.`],
-[`2. Kanun`,`@v{F}_{net}=m·@v{a}`,`$m$: kütle, $@v{a}$: ivme. İvme net kuvvetle aynı yöndedir.`],
-[`3. Kanun (etki-tepki)`,`@v{F}_{12}=-@v{F}_{21}`,`Kuvvetler eşit büyüklükte ve zıt yönlüdür, farklı cisimlere etki eder.`],
-[`Sürtünme kuvveti`,`"Statik: "f_s≤μ_s·N;"Kinetik: "f_k=μ_k·N`,`$μ$: sürtünme katsayısı, $N$: yüzeyin tepki kuvveti.`],
-[`Asansörde tepki kuvveti`,`"Yukarı ivme: "N=m(g+a);"Aşağı ivme: "N=m(g-a)`,`$a$: ivmenin büyüklüğü. Terazi $N$ değerini gösterir.`],
-[`Eğik düzlem`,`"Paralel: "mg·sinθ;"Dik: "N=mg·cosθ`,`$θ$: düzlemin yatayla açısı.`]],
-`Asansörde hızın yönü değil, ivmenin yönü belirleyicidir. Eğik düzlemde $N=mg$ yazma, $N=mg·cosθ$ kullan.`],
-[[
-[`İş`,`W=F·d·cosθ=@v{F}·@v{d}`,`$θ$: kuvvet ile yer değiştirme arasındaki açı. Birim: J.`],
-[`Kinetik enerji ve iş-enerji teoremi`,`E_k=½m·v^2;W_{net}=ΔE_k`,`Net iş, kinetik enerjideki değişime eşittir.`],
-[`Yerçekimi potansiyel enerjisi`,`E_p=m·g·h`,`$h$: seçilen referansa göre yükseklik.`],
-[`Yay potansiyel enerjisi`,`E_{yay}=½k·x^2`,`$k$: yay sabiti (N/m), $x$: sıkışma veya uzama.`],
-[`Enerji korunumu (sürtünmeli)`,`E_{ilk}-|W_{sürtünme}|=E_{son}`,`$|W_{sürtünme}|=μ_k·N·d$. Sürtünme yoksa bu terim sıfırdır.`],
-[`Güç`,`P=@f{W}{t}=F·v`,`Birim: watt. $F·v$ için kuvvet ile hız aynı yönde olmalı.`]],
-`Eğik düzlemde sürtünme yolu $h$ değil, $@f{h}{sinθ}$ kadardır. Yaya çarpan cisimde yay altındaki yolun sürtünmeli olup olmadığına bak.`],
-[[
-[`Momentum ve itme`,`@v{p}=m·@v{v};@v{I}=@v{F}_{ort}·Δt=Δ@v{p}`,`$@v{p}$: momentum (kg·m/s), $@v{I}$: itme (N·s).`],
-[`Momentum korunumu`,`∑@v{p}_{ilk}=∑@v{p}_{son}`,`Net dış kuvvet yoksa geçerlidir. 2 boyutta $x$ ve $y$ ayrı ayrı korunur.`],
-[`Kenetlenme (tamamen esnek olmayan)`,`m_1·@v{v}_1+m_2·@v{v}_2=(m_1+m_2)·@v{v}_{son}`,`Cisimler birlikte hareket eder, kinetik enerji azalır.`],
-[`1B esnek çarpışma`,`v_{1,son}=@f{m_1-m_2}{m_1+m_2}·v_1;v_{2,son}=@f{2m_1}{m_1+m_2}·v_1`,`Yalnızca $m_2$ başlangıçta duruyorsa. Eksi sonuç, geri sekme demektir.`],
-[`Balistik sarkaç`,`v_0=@f{m+M}{m}·@r{2gh}`,`$m$: mermi, $M$: blok, $h$: yükselme miktarı.`]],
-`Momentum her çarpışmada korunur, kinetik enerji yalnızca esnek çarpışmada korunur. Balistik sarkaçta merminin ilk enerjisini doğrudan $mgh$'ye eşitleme.`],
-[[
-[`Sabit açısal ivme`,`ω=ω_0+α·t;θ-θ_0=ω_0·t+½α·t^2;ω^2-ω_0^2=2α(θ-θ_0)`,`$θ$: açı (rad), $ω$: açısal hız (rad/s), $α$: açısal ivme (rad/s²).`],
-[`Tork`,`@v{τ}=@v{r}×@v{F};τ=r·F·sinθ;τ_{net}=I·α`,`$r$: dönme eksenine uzaklık, $θ$: $@v{r}$ ile $@v{F}$ arasındaki açı.`],
-[`Eylemsizlik momenti`,`I=∑m_i·r_i^2;"Nokta kütle: "mr^2;"Dolu silindir / disk: "½mR^2;"Dolu küre: "@f{2}{5}mR^2;"Çubuk (merkezden): "@f{1}{12}mL^2`,`Kütlenin eksenden ne kadar uzağa dağıldığını ölçer. $L$: çubuk boyu.`],
-[`Dönme kinetik enerjisi`,`E_{k,dönme}=½I·ω^2;"Yuvarlanma: "E_k=½mv^2+½Iω^2`,`Kaymadan yuvarlanmada $v=ωR$.`],
-[`Açısal momentum`,`L=I·ω;I_1·ω_1=I_2·ω_2`,`Net dış tork yoksa $L$ korunur.`]],
-`Devir/dakika verilirse önce rad/s'ye çevir: 1 devir = $2π$ rad. Yuvarlanan cisimde dönme enerjisini unutma.`]
-];
-$('p1').innerHTML=F.map(([r,t],i)=>`<article class="card"><h2>${i+1}. ${TN[i]}</h2><div class="rows">${r.map(([a,f,d])=>`<div class="row"><h3>${a}</h3>${f.split(';').map(x=>`<div class="f">${M(x)}</div>`).join('')}<small>${T(d)}</small></div>`).join('')}</div><div class="trap"><b class="t">Dikkat / Tuzak:</b> ${T(t)}</div></article>`).join('')+
-`<article class="card"><h2>Temel Hatırlatma</h2><ul>${li([`Vektörel çarpım (büyüklük): $|@v{A}×@v{B}|=A·B·sinθ$`,`Skaler çarpım: $@v{A}·@v{B}=A·B·cosθ$`,`Konum → Hız → İvme yönünde türev, ters yönde integral alınır.`])}</ul></article>`;
-
-/* ---- SAYFA 2: KONU + SİMÜLASYON ---- */
-const rng=(id,l,a,b,v,s,u,k)=>`<label class="rg"><span>${l}: <b id="${id}o"></b></span><input type="range" id="${id}" min="${a}" max="${b}" step="${s}" value="${v}" data-u="${u}" data-s="${k}"></label>`;
-const sel=(id,l,k,o)=>`<label class="rg"><span>${l}</span><select id="${id}" data-s="${k}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`;
-const K=[
-{s:[`Hareketi ikiye ayır: yatayda sabit hız, düşeyde $a=-g$ ivmeli hareket.`,`Ortak değişken zamandır. Bir eksenden $t$ bul, diğer eksende kullan.`,`Yatay atışta $v_{0y}=0$ olur: $x=v_0·t$ ve $|y|=½g·t^2$.`,`Cisim eğimli yüzeye düşüyorsa $tanθ=@f{|y|}{x}$ denklemini ekle.`,`Dairesel harekette sürat sabitse yalnızca $a_r$, sürat değişiyorsa $a_t$ de vardır.`],
-h:[`Tepe noktasında hızın tamamını sıfır almak. Yalnızca $v_y=0$ olur.`,`Menzil formülünü farklı seviyelerde kullanmak.`,`Hesap makinesini radyan modunda bırakmak.`],
-m:`<h3>Eğik Atış Simülatörü (g = 9.8 m/s²)</h3><div class="ct">${rng('pv','İlk hız v₀',10,30,22,1,'m/s','p')}${rng('pa','Açı θ',5,85,60,1,'°','p')}<button class="bt" id="pb">Fırlat</button></div><canvas id="cP"></canvas><div class="st" id="pO"></div><p class="msg" id="pM"></p>`},
-{s:[`Cismi tek başına çiz, üzerindeki tüm kuvvetleri göster (serbest cisim diyagramı).`,`Eksenlerden birini ivme yönünde seç.`,`İvme olan eksende $F_{net}=m·a$, olmayan eksende $F_{net}=0$ yaz.`,`Önce $N$'yi bul, sonra sürtünmeyi $f=μ·N$ ile hesapla.`],
-h:[`Asansörde hızın yönüne bakmak. Sonucu ivmenin yönü belirler.`,`Etki ve tepkiyi aynı cisim üzerinde toplayıp sıfırlamak.`,`Her durumda $N=mg$ yazmak.`],
-m:`<h3>Asansör ve Eğik Düzlem Kuvvet Diyagramı (g = 10 m/s²)</h3><div class="ct">${sel('nm','Sistem','n',[['a','Asansör'],['e','Eğik düzlem']])}${rng('nk','Kütle m',10,100,50,5,'kg','n')}</div><div class="ct" id="nA">${sel('nd','İvmenin yönü','n',[[-1,'Aşağı'],[1,'Yukarı']])}${rng('na','İvme a',0,10,1,.5,'m/s²','n')}</div><div class="ct" id="nE">${rng('nt','Açı θ',15,60,30,1,'°','n')}${rng('nu','Sürtünme μ',0,.8,.3,.05,'','n')}</div><canvas id="cN"></canvas><div class="st" id="nO"></div><p class="msg" id="nM"></p>`},
-{s:[`Başlangıç ve bitiş anını seç, iki andaki enerjileri yaz.`,`Sürtünmeli her yol parçası için $μ·N·d$ kaybını ayrı hesapla.`,`Tek denklem kur: $E_{ilk}-|W_{sürtünme}|=E_{son}$.`,`Yalnızca sürtünme ve yerçekimi varsa kütle çoğunlukla sadeleşir.`],
-h:[`Eğik düzlemde yol olarak $h$ almak. Doğrusu $@f{h}{sinθ}$.`,`Yay enerjisinde $x$'in karesini unutmak.`,`Yay sıkışırken süren sürtünmeyi atlamak.`],
-m:`<h3>Enerji Paylaşımı: Rampa, Yatay Yol, Yay</h3><p>5 kg blok, 45° rampa, 2 m yatay yol, g = 10 m/s². Sürtünme yay altı dahil her yerde var. Başlangıç değerleri Soru 3 ile aynıdır.</p><div class="ct">${rng('eh','Yükseklik h',.5,10,1,.5,'m','e')}${rng('eu','Sürtünme μ',0,.5,.3,.05,'','e')}${rng('ek','Yay sabiti k',5,500,5,5,'N/m','e')}</div><div class="bar" id="eB"></div><div class="st" id="eO"></div><p class="msg" id="eM"></p>`},
-{s:[`Önce çarpışma türünü belirle: esnek mi, kenetlenme mi?`,`Çarpışma anına momentum korunumu uygula. İki boyutta $x$ ve $y$'yi ayır.`,`Çarpışmadan önceki ve sonraki yükselme veya kaymaya enerji korunumu uygula.`,`Balistik sarkaç iki adımdır: enerjiden $V$, momentumdan $v_0$.`],
-h:[`Kenetlenmede kinetik enerjiyi korunmuş saymak.`,`Zıt yönlü hızlara eksi işareti koymamak.`,`Gramı kilograma çevirmemek.`],
-m:`<h3>Çarpışma ve Momentum Simülatörü (m₂ başlangıçta duruyor)</h3><div class="ct">${rng('c1','m₁',1,10,5,1,'kg','c')}${rng('c2','m₂',1,10,10,1,'kg','c')}${rng('cv','v₁',2,10,6,1,'m/s','c')}${sel('ct','Çarpışma tipi','c',[['e','Esnek'],['k','Kenetlenme']])}<button class="bt" id="cb">Çarpıştır</button></div><canvas id="cC"></canvas><div id="cO"></div><p class="msg" id="cM"></p>`},
-{s:[`Doğrusal hareketle eşleştir: $x→θ$, $v→ω$, $a→α$, $m→I$, $F→τ$, $p→L$.`,`Kuvvet verilmişse: $τ=r·F·sinθ$, ardından $α=@f{τ}{I}$, sonra kinematik.`,`Yuvarlanma sorusunda enerji korunumuna $½Iω^2$ ekle ve $v=ωR$ kullan.`,`Dış tork yoksa $I_1·ω_1=I_2·ω_2$ yaz.`],
-h:[`Çap verildiğinde yarıçap yerine kullanmak.`,`Disk ile kürenin eylemsizlik momentini karıştırmak.`,`$I$ azalınca dönme enerjisinin de sabit kaldığını sanmak. Sabit kalan $L$'dir.`],
-m:`<h3>Açısal Momentum Animasyonu (buz patencisi etkisi)</h3><p>2 kg'lık iki kütle ve I = 0.5 kg·m² gövde. Yarıçapı küçült, hızlanmayı izle.</p><div class="ct">${rng('rr','Yarıçap r',.2,1,1,.05,'m','r')}<button class="bt" id="rb"></button></div><canvas id="cR"></canvas><div class="st" id="rO"></div><p class="msg" id="rM"></p>`}
-];
-$('p2').innerHTML=`<article class="card"><h2>Sınav Planı</h2><p>5 soru için 60 dakika var, soru başına ortalama 12 dakika düşer. Verileri SI birimine çevir, formülü harflerle yaz, sayıları en son koy.</p></article>`+K.map((k,i)=>`<article class="card"><h2>${i+1}. ${TN[i]}</h2><div class="two"><div class="info"><b class="t">Soru Çözüm Stratejisi</b><ol>${li(k.s)}</ol></div><div class="trap"><b class="t">Sık Yapılan Hatalar</b><ul>${li(k.h)}</ul></div></div><div class="sim">${k.m}</div></article>`).join('');
-
-const C={};
-function colors(){const s=getComputedStyle(root);['ink','mut','line','blue','or','card','bs','os'].forEach(k=>C[k]=s.getPropertyValue('--'+k).trim())}
-function fit(c,h){const w=c.clientWidth||640,d=window.devicePixelRatio||1;c.width=Math.round(w*d);c.height=Math.round(h*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.font='600 13px system-ui,sans-serif';x.textAlign='left';return[x,w]}
-function line(x,a,b,c,d,col,w=2,dash=[]){x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.setLineDash([])}
-function arrow(x,a,b,c,d,col,t=''){
- const L=Math.hypot(c-a,d-b);if(L<4)return;
- const q=Math.atan2(d-b,c-a),z=Math.min(11,L);
- line(x,a,b,c-z*.7*Math.cos(q),d-z*.7*Math.sin(q),col,3);
- x.fillStyle=col;x.beginPath();x.moveTo(c,d);x.lineTo(c-z*Math.cos(q-.45),d-z*Math.sin(q-.45));x.lineTo(c-z*Math.cos(q+.45),d-z*Math.sin(q+.45));x.fill();
- if(t)x.fillText(t,c+8,d+4)}
-function disc(x,a,b,r,col){x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
-const st=a=>a.map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('');
-
-let pP=0,pRun=false,cP=0,cRun=false,ang=0,spin=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function simP(){
- const h=270,[x,w]=fit($('cP'),h),v=val('pv'),deg=val('pa'),a=deg*Math.PI/180,g=9.8;
- const R=v*v*Math.sin(2*a)/g,H=(v*Math.sin(a))**2/(2*g),tf=2*v*Math.sin(a)/g,gx=24,gy=h-30,s=Math.min((w-60)/92,(h-60)/46);
- const pt=(q,t)=>[gx+v*Math.cos(q)*t*s,gy-(v*Math.sin(q)*t-g*t*t/2)*s];
- const path=(q,col,d)=>{const e=2*v*Math.sin(q)/g;x.strokeStyle=col;x.lineWidth=2.5;x.setLineDash(d);x.beginPath();for(let k=0;k<=60;k++)x.lineTo(...pt(q,e*k/60));x.stroke();x.setLineDash([])};
- line(x,0,gy,w,gy,C.mut);
- path(Math.PI/4,C.mut,[5,5]);path(a,C.blue,[]);
- const mx=gx+R/2*s;line(x,mx,gy,mx,gy-H*s,C.or,1.5,[4,4]);
- x.fillStyle=C.ink;x.fillText('H',mx+6,gy-H*s/2+4);x.fillText('R',mx-4,gy+20);
- if(pP>=tf){pP=tf;pRun=false}
- disc(x,...pt(a,pP),8,C.or);
- $('pO').innerHTML=st([['H maks',H.toFixed(1)+' m'],['Menzil R',R.toFixed(1)+' m'],['Uçuş süresi',tf.toFixed(2)+' s'],['45° menzili',(v*v/g).toFixed(1)+' m']]);
- $('pM').textContent=deg===45?'45°: bu hız için maksimum menzil!':`Kesikli çizgi 45° atışıdır. ${90-deg}° ile de aynı menzil elde edilir.`}
-
-function simN(){
- const inc=$('nm').value==='e';$('nA').hidden=inc;$('nE').hidden=!inc;
- const h=280,[x,w]=fit($('cN'),h),m=val('nk'),g=10,W=m*g;
- if(!inc){
-  const d=val('nd'),a=val('na'),N=m*(g+d*a),cx=w/2;
-  x.strokeStyle=C.ink;x.lineWidth=3;x.strokeRect(cx-80,14,160,250);line(x,cx,0,cx,14,C.ink,3);
-  x.fillStyle=C.line;x.fillRect(cx-42,250,84,12);
-  disc(x,cx,132,15,C.mut);x.fillStyle=C.mut;x.fillRect(cx-15,150,30,98);
-  arrow(x,cx-34,175,cx-34,175-70*N/W,C.or,'N');arrow(x,cx+30,175,cx+30,245,C.blue,'mg');
-  if(a)arrow(x,cx+108,140-d*(8+a*3),cx+108,140+d*-1*(18+a*4)+(d<0?0:0),C.ink,'a');
-  $('nO').innerHTML=st([['Terazi N',N.toFixed(0)+' N'],['Ağırlık mg',W+' N'],['Fark',(N-W).toFixed(0)+' N']]);
-  $('nM').textContent=!a?'İvme yok: N = mg (asansör sabit hızla giderken de böyledir).':N<=0?'a = g aşağı: ağırlıksızlık, terazi 0 gösterir.':d>0?'İvme yukarı: N = m(g + a), terazi fazla gösterir.':'İvme aşağı: N = m(g − a), terazi az gösterir.'
- }else{
-  const q=val('nt')*Math.PI/180,u=val('nu'),S=Math.sin(q),O=Math.cos(q),N=W*O,par=W*S,slip=par>u*N,f=slip?u*N:par,a=(par-f)/m;
-  const y0=h-45,B=Math.min(w-80,340,165/Math.tan(q)),x0=(w-B)/2,px=x0+B/2,py=y0-B/2*Math.tan(q);
-  x.fillStyle=C.bs;x.strokeStyle=C.ink;x.lineWidth=2;x.beginPath();x.moveTo(x0,y0);x.lineTo(x0+B,y0);x.lineTo(x0+B,y0-B*Math.tan(q));x.closePath();x.fill();x.stroke();
-  x.save();x.translate(px,py);x.rotate(-q);x.fillStyle=C.mut;x.fillRect(-20,-32,40,32);x.restore();
-  const cx=px-16*S,cy=py-16*O,k=80/W;
-  arrow(x,cx,cy,cx,cy+80,C.blue,'mg');arrow(x,cx,cy,cx-S*N*k,cy-O*N*k,C.or,'N');
-  arrow(x,cx,cy,cx-O*par*k,cy+S*par*k,C.blue,'');arrow(x,cx,cy,cx+O*f*k,cy-S*f*k,C.or,'f');
-  x.fillStyle=C.blue;x.textAlign='right';x.fillText('mg·sinθ',cx-O*par*k-8,cy+S*par*k-6);x.textAlign='left';
-  $('nO').innerHTML=st([['mg·sinθ',par.toFixed(0)+' N'],['N = mg·cosθ',N.toFixed(0)+' N'],['Sürtünme',f.toFixed(0)+' N'],['İvme',a.toFixed(2)+' m/s²']]);
-  $('nM').textContent=slip?'Blok aşağı kayar: a = g(sinθ − μ·cosθ), kütle sadeleşir.':'Blok kaymaz: statik sürtünme mg·sinθ değerine eşitlenir (tanθ ≤ μ).'
- }}
-
-function simE(){
- const H=val('eh'),u=val('eu'),k=val('ek'),E=50*H,A=u*50*H,B=Math.min(u*100,E-A),r=E-A-B,q=50*u,X=r>0?(-q+Math.sqrt(q*q+2*k*r))/k:0,Y=k*X*X/2,Z=Math.max(0,r-Y),p=v=>(v/E*100).toFixed(2)+'%';
- $('eB').innerHTML=`<i style="width:${p(A)};background:var(--or)"></i><i style="width:${p(B)};background:var(--or);opacity:.65"></i><i style="width:${p(Z)};background:var(--or);opacity:.35"></i><i style="width:${p(Y)};background:var(--blue)"></i>`;
- $('eO').innerHTML=st([['Başlangıç mgh',E.toFixed(1)+' J'],['Rampa sürtünmesi',A.toFixed(1)+' J'],['2 m yatay sürtünme',B.toFixed(1)+' J'],['Yay altı sürtünme',Z.toFixed(1)+' J'],['Yayda depolanan',Y.toFixed(1)+' J'],['Sıkışma x',X.toFixed(2)+' m']]);
- $('eM').textContent=r>0?'Turuncu: sürtünmeyle kaybedilen, mavi: yayda depolanan enerji.':'Enerji yetmiyor: blok yayı sıkıştıramadan durur.'}
-
-function simC(){
- const h=180,[x,w]=fit($('cC'),h),m1=val('c1'),m2=val('c2'),v=val('cv'),es=$('ct').value==='e';
- const u1=es?(m1-m2)/(m1+m2)*v:m1*v/(m1+m2),u2=es?2*m1/(m1+m2)*v:u1,k=w/18,s1=26+m1*3,s2=26+m2*3,gy=h-24,a0=w*.06,b0=w*.5,tc=(b0-a0-s1)/(v*k);
- const hit=cP>=tc,a=hit?b0-s1+u1*k*(cP-tc):a0+v*k*cP,b=hit?b0+u2*k*(cP-tc):b0;
- if(hit&&(b>w-s2-6||a<6||cP>tc+2.5))cRun=false;
- line(x,0,gy,w,gy,C.mut);
- const blk=(p,s,col,n,vel)=>{x.fillStyle=col;x.fillRect(p,gy-s,s,s);x.fillStyle=C.card;x.textAlign='center';x.fillText(n,p+s/2,gy-s/2+5);x.fillStyle=C.ink;x.fillText(vel.toFixed(1)+' m/s',p+s/2,gy-s-24);x.textAlign='left';arrow(x,p+s/2,gy-s-12,p+s/2+vel*5,gy-s-12,col)};
- blk(a,s1,C.blue,'m₁',hit?u1:v);blk(b,s2,C.or,'m₂',hit?u2:0);
- const e0=m1*v*v/2,e1=(m1*u1*u1+m2*u2*u2)/2,r=(n,p,q,e)=>`<tr><th>${n}</th><td>${p.toFixed(2)}</td><td>${q.toFixed(2)}</td><td>${(m1*p+m2*q).toFixed(1)}</td><td>${e.toFixed(1)}</td></tr>`;
- $('cO').innerHTML=`<table><tr><th></th><th>v₁ (m/s)</th><th>v₂ (m/s)</th><th>Σp (kg·m/s)</th><th>ΣE<sub>k</sub> (J)</th></tr>${r('Önce',v,0,e0)}${r('Sonra',u1,u2,e1)}</table>`;
- $('cM').textContent=es?(u1<-.001?'Esnek: p ve Ek korunur. m₁ < m₂ olduğu için m₁ geri seker.':u1<.001?'Esnek ve eşit kütle: m₁ durur, hızını m₂\'ye aktarır.':'Esnek: p ve Ek korunur, m₁ ileri gitmeye devam eder.'):`Kenetlenme: p korunur, ${(e0-e1).toFixed(1)} J kinetik enerji kaybolur.`}
-
-const L0=6.75,Ir=()=>.5+4*val('rr')**2;
-function simR(){
- const h=250,[x,w]=fit($('cR'),h),r=val('rr'),I=Ir(),o=L0/I,cx=w/2,cy=h/2,q=r*100,X=Math.cos(ang),Y=Math.sin(ang);
- x.strokeStyle=C.line;x.lineWidth=2;x.beginPath();x.arc(cx,cy,q,0,7);x.stroke();
- line(x,cx-X*q,cy-Y*q,cx+X*q,cy+Y*q,C.ink,4);
- disc(x,cx,cy,17,C.mut);disc(x,cx+X*q,cy+Y*q,13,C.or);disc(x,cx-X*q,cy-Y*q,13,C.blue);
- $('rO').innerHTML=st([['I',I.toFixed(2)+' kg·m²'],['ω',o.toFixed(2)+' rad/s'],['L = I·ω',(I*o).toFixed(2)+' kg·m²/s'],['Dönme enerjisi',(I*o*o/2).toFixed(1)+' J']]);
- $('rM').textContent=r<1?`I ${(4.5/I).toFixed(1)} kat azaldı, ω ${(4.5/I).toFixed(1)} kat arttı. L sabit kaldı.`:'Yarıçapı küçült: I azalır, ω artar, L değişmez.';
- $('rb').textContent=spin?'Duraklat':'Döndür'}
-
-let raf=0,last=0,cur='p1';
-function loop(now){
- raf=0;if(cur!=='p2')return;
- const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
- if(pRun){pP+=dt*1.5;simP()}
- if(cRun){cP+=dt;simC()}
- if(spin){ang+=L0/Ir()*dt;simR()}
- if(pRun||cRun||spin)raf=requestAnimationFrame(loop)}
-function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}}
-function drawAll(){colors();simP();simN();simE();simC();simR()}
-const SIM={p(){pRun=false;pP=0;simP()},n:simN,e:simE,c(){cRun=false;cP=0;simC()},r:simR};
-const lab=e=>$(e.id+'o').textContent=e.value+(e.dataset.u==='°'?'°':e.dataset.u?' '+e.dataset.u:'');
-document.querySelectorAll('[data-s]').forEach(e=>{const rg=e.type==='range';if(rg)lab(e);e.oninput=()=>{if(rg)lab(e);SIM[e.dataset.s]()}});
-$('pb').onclick=()=>{pP=0;pRun=true;go()};
-$('cb').onclick=()=>{cP=0;cRun=true;go()};
-$('rb').onclick=()=>{spin=!spin;simR();go()};
-
-/* ---- SAYFA 3: SORULAR ---- */
-const G=(h,l,s)=>`<svg class="dg" viewBox="0 0 360 ${h}" role="img" aria-label="${l}">${s}</svg>`,tx=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`;
-const Q=[
-{t:[3,2],n:`Soru 1: Balistik Sarkaç`,q:`Kütlesi 10 g (0.01 kg) olan bir kurşun, yatay olarak hareket edip ipe asılı duran 2 kg kütleli tahta bir bloğa saplanıyor. Çarpışmadan sonra blok ve kurşun birlikte ilk konumlarına göre en fazla 10.5 cm (0.105 m) yükseliyor. Kurşunun çarpmadan önceki hızı ($v_0$) yaklaşık kaç m/s'dir? (g = 9.8 m/s²)`,
-o:[`185 m/s`,`212 m/s`,`243 m/s`,`289 m/s`,`310 m/s`],a:3,
-g:G(150,`Balistik sarkaç`,`<path d="M110 15H250M170 15V95"/><rect class="b" x="145" y="95" width="50" height="34"/><path class="d" d="M170 15L231 66"/><rect class="d" x="206" y="66" width="50" height="34"/><circle class="b" cx="42" cy="112" r="5"/><path class="o" d="M52 112H138"/><path class="d" d="M256 100H290M195 129H290"/><path class="u" d="M280 129V103"/>`+tx(60,102,'m, v₀')+tx(163,117,'M')+tx(290,119,'10.5 cm')),
-s:[`Çarpışma sonrası enerji korunumu: $½(m+M)V^2=(m+M)gh$, buradan $V=@r{2gh}=@r{2·9.8·0.105}=@r{2.058}≈1.435$ m/s.`,`Çarpışma anında momentum korunumu: $m·v_0=(m+M)·V$, buradan $v_0=@f{2.01}{0.01}·1.4346≈288.4$ m/s.`,`En yakın şık: <b>D) 289 m/s</b>.`],
-w:`Eski cevap notunda C) 243 m/s² geçiyor. Hız birimi m/s olmalıdır ve bu verilerle sonuç yaklaşık 288 m/s çıkar, yani doğru şık D'dir.`},
-{t:[1],n:`Soru 2: Asansörde Ağırlık`,q:`Kütlesi 50 kg olan bir öğrenci asansörde, ağırlık gösteren bir terazinin üzerinde durmaktadır. Asansörün ivmesi aşağı doğru 1.0 m/s² ve hızı yukarı doğru 3.0 m/s olduğu anda terazi yaklaşık kaç N gösterir? (g = 10 m/s²)`,
-o:[`350`,`400`,`450`,`500`,`550`],a:2,
-g:G(190,`Asansördeki öğrenciye etki eden kuvvetler`,`<rect x="125" y="10" width="110" height="165"/><circle cx="180" cy="62" r="12"/><rect class="b" x="166" y="78" width="28" height="78"/><rect x="152" y="157" width="56" height="10"/><path class="o" d="M150 135V78"/><path class="u" d="M210 90V147"/><path class="o" d="M262 70V120"/><path class="u" d="M98 120V70"/>`+tx(134,72,'N')+tx(203,82,'mg')+tx(272,100,'a = 1 m/s²')+tx(20,100,'v = 3 m/s')),
-s:[`Hızın yönü (yukarı 3.0 m/s) çeldiricidir. Tepki kuvvetini yalnızca ivme belirler.`,`İvme aşağı olduğundan $mg-N=m·a$.`,`$N=m(g-a)=50·(10-1)=450$ N. <b>Cevap: C) 450 N</b>.`],w:`g = 9.8 alınırsa 440 N çıkar, en yakın şık yine 450 N olur.`},
-{t:[2],n:`Soru 3: Eğik Düzlem ve Yay Sıkışması (veri uyarılı)`,q:`Kütlesi 5 kg olan bir blok, yatayla 45° açı yapan eğik düzlem üzerinde yerden 1 m yukarıdan serbest bırakılıyor. Blok yere ulaştıktan sonra yatayda 2 m ilerleyip yay sabiti k = 5 N/m olan yaya çarparak yayı sıkıştırıyor. $μ_k=0.3$ ve g = 10 m/s² olduğuna göre yayın sıkışma miktarı nedir?`,
-o:[`13.5 m`,`15 m`,`10.5 m`,`14.5 m`,`5.5 m`],a:-1,
-g:G(158,`Eğik düzlem, yatay yol ve yay`,`<path d="M30 30V130H330V85M30 30L130 130"/><rect class="b" x="-11" y="-20" width="22" height="20" transform="translate(48 48) rotate(45)"/><path d="M330 118h-10l-5-8-8 16-8-16-8 16-8-16-8 16-5-8h-8"/><path class="u" d="M130 142H260"/>`+tx(35,110,'1 m')+tx(90,126,'45°')+tx(185,156,'2 m')+tx(285,102,'k')),
-s:[`Başlangıç enerjisi: $E_p=mgh=5·10·1=50$ J.`,`Eğik düzlemde sürtünme kaybı: $μ·mg·cos45°·@f{h}{sin45°}=0.3·50·1=15$ J.`,`Yatay 2 m'de sürtünme kaybı: $μ·mg·2=0.3·50·2=30$ J. Kalan enerji 5 J.`,`Yay altı da sürtünmeliyse: $5=15x+2.5x^2$, buradan <b>x ≈ 0.32 m</b>. Yay altı sürtünmesizse: $5=2.5x^2$, buradan <b>x ≈ 1.41 m</b>.`,`Rampa sürtünmesiz kabul edilirse: yay altı sürtünmeliyken 1.12 m, sürtünmesizken 2.83 m.`],
-w:`Verilen sayılarla şıkların hiçbiri doğru değildir. Hiç sürtünme olmasa bile en büyük sıkışma $@r{20}≈4.47$ m olur; 13.5 m için 455.6 J gerekir. Olası açıklama (tahmin): yükseklik 10 m, sürtünme yalnızca 2 m'lik yatay yolda ve g = 9.8 alınırsa $x=@r{@f{490-29.4}{2.5}}≈13.6$ m çıkar ve A şıkkına denk gelir. Sınavda asıl önemli olan enerji denklemini kurmaktır.`},
-{t:[0],n:`Soru 4: Kayakçı ve Rampa (klasik)`,q:`Bir kayakçı rampadan 25 m/s'lik yatay hızla atlıyor ve rampanın alt ucuna düşüyor. Rampanın eğim açısı 35° ve g = 9.8 m/s² olduğuna göre:<br>a) Ne kadar süre havada kalır?<br>b) Rampanın uzunluğu ne kadardır?<br>c) Rampaya hangi hızla çarpar?`,
-g:G(180,`Rampadan yatay atış`,`<path d="M60 25L260 165H60Z"/><path class="d" d="M60 25Q160 25 260 165"/><path class="o" d="M60 25H125"/>`+tx(132,22,'v₀ = 25 m/s')+tx(203,160,'35°')+tx(135,108,'d')),
-s:[`a) $x=25t$ ve $|y|=½gt^2$. $tan35°=@f{|y|}{x}=@f{gt}{2v_0}$, buradan $t=@f{2·25·tan35°}{9.8}≈$ <b>3.57 s</b>.`,`b) $x=25·3.572≈89.3$ m. Rampa uzunluğu $d=@f{x}{cos35°}=@f{89.3}{0.819}≈$ <b>109 m</b>.`,`c) $v_x=25$ m/s, $v_y=-gt≈-35$ m/s. Son hız $@v{v}=25î-35ĵ$ m/s, büyüklüğü $@r{25^2+35^2}≈$ <b>43.0 m/s</b>.`]},
-{t:[3],n:`Soru 5: İki Boyutta Kenetlenme`,q:`m kütleli bir cisim V/2 hızıyla Doğu (+î) yönünde, başka bir m kütleli cisim V/2 hızıyla Kuzey (+ĵ) yönünde hareket ederek çarpışıp kenetleniyor. Ortak son hız vektörü nedir?`,
-g:G(195,`Doğuya ve kuzeye giden iki cismin kenetlenmesi`,`<circle class="b" cx="85" cy="95" r="13"/><path class="u" d="M100 95H162"/><circle class="b" cx="180" cy="175" r="13"/><path class="u" d="M180 160V113"/><path class="d" d="M180 95H290"/><circle cx="180" cy="95" r="7"/><path class="o" d="M186 89L246 29"/>`+tx(79,99,'m')+tx(174,179,'m')+tx(118,84,'V/2')+tx(188,142,'V/2')+tx(218,88,'45°')+tx(254,34,'v son')),
-s:[`Momentum korunumu: $m@f{V}{2}î+m@f{V}{2}ĵ=(m+m)@v{v}_{son}$.`,`$2m·@v{v}_{son}=@f{mV}{2}(î+ĵ)$, buradan <b>$@v{v}_{son}=@f{V}{4}î+@f{V}{4}ĵ$</b>.`,`Büyüklüğü $@f{V@r{2}}{4}$, yönü Kuzeydoğu 45°.`]},
-{t:[2],n:`Soru 6: Sürtünmeli Eğik ve Yatay Düzlem`,q:`3 kg kütleli cisim, sürtünme katsayısı $μ_1=0.3$ ve eğimi 30° olan eğik düzlemde h = 30 m yükseklikten serbest bırakılıyor. Cisim, sürtünme katsayısı $μ_2=0.2$ olan yatay yolda kaç metre (x) ilerleyip durur?`,
-g:G(158,`30 derece eğik düzlem ve yatay yol`,`<path d="M30 30V125H340M30 30L195 125"/><rect class="b" x="-11" y="-20" width="22" height="20" transform="translate(56 45) rotate(30)"/><path class="u" d="M195 138H320"/>`+tx(35,100,'30 m')+tx(140,120,'30°')+tx(250,156,'x')+tx(125,72,'μ₁')+tx(250,117,'μ₂')),
-s:[`Tüm enerji sürtünmeye gider: $mgh=μ_1·mg·cos30°·@f{h}{sin30°}+μ_2·mg·x$.`,`$m$ ve $g$ sadeleşir: $30=0.3·30·@r{3}+0.2x$.`,`$30-9@r{3}=0.2x$, buradan $x=150-45@r{3}≈$ <b>72.06 m</b>.`],w:`g değerinin 9.8 veya 10 alınması sonucu değiştirmez. Kütle de çeldiricidir.`},
-{t:[3,2],n:`Soru 7: Esnek Çarpışma ve Geri Yükselme`,q:`$m_1=5$ kg kütleli cisim sürtünmesiz rampada h = 5 m yükseklikten serbest bırakılıp tabanda duran $m_2=10$ kg kütleli cisme merkezi esnek çarpıyor. $m_1$ çarpışma sonrası kaç metre (h') geri yükselir? (g = 10 m/s²)`,
-g:G(145,`Rampadan inen cismin duran cisme çarpması`,`<path d="M20 20Q40 125 140 125H340"/><circle class="b" cx="37" cy="26" r="11"/><rect class="b" x="205" y="93" width="32" height="32"/><path class="u" d="M95 113V28"/>`+tx(52,22,'m₁')+tx(212,114,'m₂')+tx(103,75,'h = 5 m')),
-s:[`Çarpışma öncesi hız: $v=@r{2gh}=@r{2·10·5}=10$ m/s.`,`Esnek çarpışma: $v_{son}=@f{5-10}{5+10}·10=-@f{10}{3}$ m/s. Eksi işaret geri sektiğini gösterir.`,`Yükselme: $h'=@f{v_{son}^2}{2g}=@f{100/9}{20}=@f{5}{9}≈$ <b>0.56 m</b>.`],w:`g sadeleşir: $h'=h·(@f{m_1-m_2}{m_1+m_2})^2$.`},
-{t:[4],n:`Örnek Soru: Diske Uygulanan Tork (çıkmış soru değildir)`,q:`Kütlesi 4 kg, yarıçapı 0.5 m olan içi dolu disk merkezinden geçen eksen etrafında sürtünmesiz dönebiliyor. Durmakta olan diskin kenarına teğet 10 N'luk sabit kuvvet uygulanıyor. 2 s sonra açısal hızı kaç rad/s olur?`,
-o:[`5`,`10`,`20`,`40`,`80`],a:2,
-g:G(155,`Kenarına teğet kuvvet uygulanan disk`,`<circle class="b" cx="150" cy="85" r="60"/><path d="M150 85V25"/><path class="o" d="M150 25H240"/>`+tx(157,62,'R')+tx(248,30,'F = 10 N')),
-s:[`Eylemsizlik momenti: $I=½mR^2=½·4·0.5^2=0.5$ kg·m².`,`Tork: $τ=R·F=0.5·10=5$ N·m. Açısal ivme: $α=@f{τ}{I}=10$ rad/s².`,`$ω=ω_0+αt=0+10·2=20$ rad/s. <b>Cevap: C) 20</b>.`],w:`Verdiğin çıkmış sorularda dönme hareketi yoktu, bu soru konu boş kalmasın diye eklendi.`},
-{t:[5],n:`Doğrusal İvme`,q:`26 m/s sabit hızla giden araç frene basıp 2.5 s'de duruyor. İvmesi kaç m/s²'dir?`,o:[`-5.2`,`-8.4`,`-9.8`,`-10.4`,`-12.6`],a:3,g:'',s:[`$a=@f{v-v_0}{t}=@f{0-26}{2.5}=-10.4$ m/s². <b>Cevap: D</b>.`]},
-{t:[5],n:`Serbest Düşme`,q:`İki cisim aynı noktadan 1 s arayla serbest bırakılıyor. Birinci cisim bırakıldıktan kaç saniye sonra aralarındaki mesafe 12 m olur? (g = 9.8 m/s²)`,g:'',s:[`$½gt^2-½g(t-1)^2=12$`,`$4.9(2t-1)=12$, buradan <b>t ≈ 1.72 s</b>.`]},
-{t:[5],n:`Vektörel Çarpım`,q:`$@v{A}=5î+2ĵ$ ve $@v{B}=î+2ĵ+2k̂$ için $@v{A}×@v{B}$ nedir?`,g:'',s:[`$î$: $2·2-0·2=4$`,`$ĵ$: $-(5·2-0·1)=-10$`,`$k̂$: $5·2-2·1=8$`,`<b>$@v{A}×@v{B}=4î-10ĵ+8k̂$</b>`]}
-];
-const qc=(q,i)=>`<article class="${q.t[0]<5?'card q':'row'}" data-t="${q.t.join(' ')}">${q.t[0]<5?`<p class="tag">${q.t.map(k=>TN[k]).join(' + ')}</p>`:''}<h3>${q.n}</h3><p>${T(q.q)}</p>${q.o?`<div class="op">${q.o.map((o,j)=>`<button data-q="${i}" data-j="${j}"><b>${'ABCDE'[j]})</b> ${o}</button>`).join('')}</div><p class="fb" id="fb${i}" aria-live="polite"></p>`:''}<details><summary>Adım Adım Çözümü Göster</summary>${q.g}<ol>${li(q.s)}</ol>${q.w?`<div class="trap"><b class="t">Not:</b> ${T(q.w)}</div>`:''}</details></article>`;
-$('p3').innerHTML=`<div class="fl"><button data-f="-1" aria-pressed="true">Tümü</button>${TN.map((n,i)=>`<button data-f="${i}" aria-pressed="false">${n}</button>`).join('')}</div>`+Q.map((q,i)=>q.t[0]<5?qc(q,i):'').join('')+`<details class="card"><summary>Temel Pratik: 1B Hareket ve Vektörler</summary>${Q.map((q,i)=>q.t[0]===5?qc(q,i):'').join('')}</details>`;
-$('p3').onclick=e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.f){
-  document.querySelectorAll('.fl button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.q').forEach(a=>a.hidden=b.dataset.f!=='-1'&&!a.dataset.t.split(' ').includes(b.dataset.f));return}
- const q=Q[b.dataset.q],ok=+b.dataset.j===q.a,fb=$('fb'+b.dataset.q);
- b.parentNode.querySelectorAll('button').forEach(x=>x.className='');
- if(q.a<0){fb.style.color='var(--or)';fb.textContent='Verilen sayılarla basılı şıkların hiçbiri tutmuyor. Nedeni çözümde.';return}
- b.className=ok?'ok':'no';fb.style.color=ok?'var(--ok)':'var(--no)';fb.textContent=ok?'Doğru!':'Yanlış. Tekrar dene veya çözümü aç.'};
-
-/* ---- SEKME, TEMA, GERİ SAYIM, YAZDIRMA ---- */
-const tabs=document.querySelectorAll('nav button');
-function tab(p){
- cur=p;document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!==p);
- tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));
- const y=document.querySelector('header').offsetHeight+28;if(scrollY>y)scrollTo(0,y);
- if(p==='p2'){drawAll();go()}}
-tabs.forEach(b=>b.onclick=()=>tab(b.dataset.p));
-let th;try{th=localStorage.getItem('fizik-tema')}catch(e){}
-root.dataset.theme=th||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-$('th').onclick=()=>{const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('fizik-tema',n)}catch(e){}drawAll()};
-const T0=new Date('2026-12-31T10:20:00+03:00'),T1=new Date('2026-12-31T11:40:00+03:00');
-function tick(){
- const n=Date.now(),m=Math.ceil((T0-n)/6e4);
- if(n<T0)$('cdv').innerHTML=`<b>${Math.floor(m/60)}</b> saat <b>${m%60}</b> dakika`;
- else{$('cdl').textContent=n<T1?'Sınav saati geldi':'Sınav sona erdi';$('cdv').innerHTML=n<T1?'<b>Başarılar!</b>':'<b>Geçmiş olsun</b>'}}
-tick();setInterval(tick,1000);
-let keep=null;
-addEventListener('beforeprint',()=>{const ds=[...document.querySelectorAll('details:not([open])')];keep={ds,t:root.dataset.theme};ds.forEach(d=>d.open=true);root.dataset.theme='light';drawAll()});
-addEventListener('afterprint',()=>{if(!keep)return;keep.ds.forEach(d=>d.open=false);root.dataset.theme=keep.t;keep=null;drawAll()});
-$('pr').onclick=()=>window.print();
-addEventListener('resize',()=>{if(cur==='p2')drawAll()});
-drawAll();tab('p1');
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
